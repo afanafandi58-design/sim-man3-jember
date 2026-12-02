@@ -39,12 +39,19 @@ $quick     = array(
 	array( 'label' => 'News Mantiger', 'href' => home_url( '/news-mantiger/' ) ),
 	array( 'label' => 'Survey Kepuasan', 'href' => home_url( '/#survey-kepuasan' ) ),
 );
-$wp_posts = new WP_Query(
-	array(
-		'posts_per_page' => 5,
-		'post_status'    => 'publish',
-	)
+$wp_posts_args = array(
+	'posts_per_page'         => 5,
+	'post_status'            => 'publish',
+	'orderby'                => 'date',
+	'order'                  => 'DESC',
+	'ignore_sticky_posts'    => true,
+	'no_found_rows'          => true,
+	'update_post_meta_cache' => false,
 );
+if ( function_exists( 'man3_berita_front_query_args' ) ) {
+	$wp_posts_args = man3_berita_front_query_args( $wp_posts_args );
+}
+$wp_posts = new WP_Query( $wp_posts_args );
 ?>
 
 <main>

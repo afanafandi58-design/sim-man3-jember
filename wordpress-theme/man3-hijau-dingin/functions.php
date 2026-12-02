@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAN3_HIJAU_VERSION', '1.5.63' );
+define( 'MAN3_HIJAU_VERSION', '1.5.64' );
 
 $man3_org_inc = get_template_directory() . '/inc/struktur-organisasi.php';
 if ( file_exists( $man3_org_inc ) ) {
@@ -89,6 +89,11 @@ if ( file_exists( $man3_ppid_inc ) ) {
 $man3_pmbm_inc = get_template_directory() . '/inc/pmbm.php';
 if ( file_exists( $man3_pmbm_inc ) ) {
 	require_once $man3_pmbm_inc;
+}
+
+$man3_berita_tanggal_inc = get_template_directory() . '/inc/berita-tanggal.php';
+if ( file_exists( $man3_berita_tanggal_inc ) ) {
+	require_once $man3_berita_tanggal_inc;
 }
 
 $man3_survey_inc = get_template_directory() . '/inc/survey-kepuasan.php';
