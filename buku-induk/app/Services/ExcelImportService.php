@@ -34,6 +34,10 @@ class ExcelImportService
             'tgl terima' => 'tanggal_terima',
             'tanggal terima' => 'tanggal_terima',
             'tingkat awal' => 'tingkat_awal',
+            'tahun pelajaran' => 'tahun_pelajaran',
+            'tahun_pelajaran' => 'tahun_pelajaran',
+            'tahun ajaran' => 'tahun_pelajaran',
+            'thn pelajaran' => 'tahun_pelajaran',
             'nama ayah' => 'nama_ayah',
             'nama ibu' => 'nama_ibu',
             'pekerjaan ayah' => 'pekerjaan_ayah',
@@ -90,6 +94,7 @@ class ExcelImportService
             'Sekolah Asal',
             'Tanggal Terima',
             'Tingkat Awal',
+            'Tahun Pelajaran',
             'Nama Ayah',
             'Nama Ibu',
             'Pekerjaan Ayah',
@@ -138,6 +143,7 @@ class ExcelImportService
             'MTsN 2 Jember',
             '15-07-2024',
             'X.A',
+            '2025/2026',
             'H. Samsul Arifin',
             'Siti Aminah',
             'Petani',
@@ -333,6 +339,11 @@ class ExcelImportService
                     $rowData['anak_ke'] = (int) $rowData['anak_ke'];
                 } else {
                     $rowData['anak_ke'] = null;
+                }
+                if (array_key_exists('tahun_pelajaran', $rowData)) {
+                    $rowData['tahun_pelajaran'] = normalize_tahun_pelajaran(
+                        $rowData['tahun_pelajaran'] === null ? null : (string) $rowData['tahun_pelajaran']
+                    );
                 }
                 $action = Siswa::upsertByNis($rowData);
                 $result['sukses']++;

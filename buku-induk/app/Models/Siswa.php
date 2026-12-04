@@ -14,7 +14,7 @@ class Siswa
         return [
             'nis_lokal', 'nisn', 'nama', 'jenis_kelamin', 'tempat_lahir', 'tanggal_lahir',
             'alamat', 'agama', 'status_keluarga', 'anak_ke', 'nomor_hp',
-            'sekolah_asal', 'alamat_sekolah_asal', 'tanggal_terima', 'tingkat_awal',
+            'sekolah_asal', 'alamat_sekolah_asal', 'tanggal_terima', 'tingkat_awal', 'tahun_pelajaran',
             'nama_ayah', 'nama_ibu', 'pekerjaan_ayah', 'pekerjaan_ibu', 'alamat_orang_tua',
             'agama_ayah', 'agama_ibu',
             'nama_wali', 'pekerjaan_wali', 'alamat_wali', 'agama_wali', 'hp_wali',
@@ -24,7 +24,7 @@ class Siswa
         ];
     }
 
-    public static function count(?string $q = null, ?string $tingkat = null): int
+    public static function count(?string $q = null, ?string $tingkat = null, ?string $tahunPelajaran = null): int
     {
         $pdo = Database::pdo();
         $sql = 'SELECT COUNT(*) FROM siswa WHERE 1=1';
@@ -40,12 +40,16 @@ class Siswa
             $sql .= ' AND tingkat_awal = ?';
             $params[] = $tingkat;
         }
+        if ($tahunPelajaran !== null && $tahunPelajaran !== '') {
+            $sql .= ' AND tahun_pelajaran = ?';
+            $params[] = $tahunPelajaran;
+        }
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
         return (int) $stmt->fetchColumn();
     }
 
-    public static function search(?string $q = null, ?string $tingkat = null, int $limit = 50, int $offset = 0): array
+    public static function search(?string $q = null, ?string $tingkat = null, ?string $tahunPelajaran = null, int $limit = 50, int $offset = 0): array
     {
         $pdo = Database::pdo();
         $sql = 'SELECT * FROM siswa WHERE 1=1';
@@ -61,6 +65,10 @@ class Siswa
             $sql .= ' AND tingkat_awal = ?';
             $params[] = $tingkat;
         }
+        if ($tahunPelajaran !== null && $tahunPelajaran !== '') {
+            $sql .= ' AND tahun_pelajaran = ?';
+            $params[] = $tahunPelajaran;
+        }
         $sql .= ' ORDER BY nis_lokal ASC LIMIT ' . (int) $limit . ' OFFSET ' . (int) $offset;
         $stmt = $pdo->prepare($sql);
         $stmt->execute($params);
@@ -71,6 +79,13 @@ class Siswa
     {
         $pdo = Database::pdo();
         $rows = $pdo->query("SELECT DISTINCT tingkat_awal FROM siswa WHERE tingkat_awal IS NOT NULL AND tingkat_awal != '' ORDER BY tingkat_awal")->fetchAll(PDO::FETCH_COLUMN);
+        return $rows ? $rows : [];
+    }
+
+    public static function tahunPelajaranList(): array
+    {
+        $pdo = Database::pdo();
+        $rows = $pdo->query("SELECT DISTINCT tahun_pelajaran FROM siswa WHERE tahun_pelajaran IS NOT NULL AND tahun_pelajaran != '' ORDER BY tahun_pelajaran DESC")->fetchAll(PDO::FETCH_COLUMN);
         return $rows ? $rows : [];
     }
 
