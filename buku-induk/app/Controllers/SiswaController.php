@@ -13,10 +13,21 @@ class SiswaController
         require_login();
         $q = isset($_GET['q']) ? trim((string) $_GET['q']) : '';
         $tingkat = isset($_GET['tingkat']) ? trim((string) $_GET['tingkat']) : '';
+        $tahunPelajaran = isset($_GET['tahun_pelajaran']) ? trim((string) $_GET['tahun_pelajaran']) : '';
         $page = max(1, (int) (isset($_GET['page']) ? $_GET['page'] : 1));
         $perPage = 30;
-        $total = Siswa::count($q !== '' ? $q : null, $tingkat !== '' ? $tingkat : null);
-        $rows = Siswa::search($q !== '' ? $q : null, $tingkat !== '' ? $tingkat : null, $perPage, ($page - 1) * $perPage);
+        $total = Siswa::count(
+            $q !== '' ? $q : null,
+            $tingkat !== '' ? $tingkat : null,
+            $tahunPelajaran !== '' ? $tahunPelajaran : null
+        );
+        $rows = Siswa::search(
+            $q !== '' ? $q : null,
+            $tingkat !== '' ? $tingkat : null,
+            $tahunPelajaran !== '' ? $tahunPelajaran : null,
+            $perPage,
+            ($page - 1) * $perPage
+        );
 
         view('layout/main', [
             'title' => 'Data Siswa',
@@ -24,7 +35,9 @@ class SiswaController
             'rows' => $rows,
             'q' => $q,
             'tingkat' => $tingkat,
+            'tahun_pelajaran' => $tahunPelajaran,
             'tingkatList' => Siswa::tingkatList(),
+            'tahunPelajaranList' => Siswa::tahunPelajaranList(),
             'page' => $page,
             'perPage' => $perPage,
             'total' => $total,
@@ -133,6 +146,8 @@ class SiswaController
                 $data[$f] = normalize_jk((string) $raw);
             } elseif ($f === 'anak_ke') {
                 $data[$f] = ($raw === null || $raw === '') ? null : (int) $raw;
+            } elseif ($f === 'tahun_pelajaran') {
+                $data[$f] = normalize_tahun_pelajaran($raw === null ? null : (string) $raw);
             } else {
                 $data[$f] = ($raw === '') ? null : $raw;
             }

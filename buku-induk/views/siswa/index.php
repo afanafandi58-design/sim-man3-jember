@@ -14,6 +14,15 @@
                 <?php endforeach; ?>
             </select>
         </div>
+        <div>
+            <label for="tahun_pelajaran">Tahun pelajaran</label>
+            <select id="tahun_pelajaran" name="tahun_pelajaran">
+                <option value="">Semua</option>
+                <?php foreach ($tahunPelajaranList as $tp): ?>
+                    <option value="<?php echo e($tp); ?>" <?php echo $tahun_pelajaran === $tp ? 'selected' : ''; ?>><?php echo e($tp); ?></option>
+                <?php endforeach; ?>
+            </select>
+        </div>
         <button class="btn" type="submit">Filter</button>
         <a class="btn btn-secondary" href="<?php echo e(url('/siswa/create')); ?>">Tambah</a>
     </form>
@@ -26,12 +35,13 @@
             <th>Nama</th>
             <th>L/P</th>
             <th>Tingkat</th>
+            <th>Thn. Pelajaran</th>
             <th>Aksi</th>
         </tr>
         </thead>
         <tbody>
         <?php if (empty($rows)): ?>
-            <tr><td colspan="6">Belum ada data.</td></tr>
+            <tr><td colspan="7">Belum ada data.</td></tr>
         <?php else: ?>
             <?php foreach ($rows as $row): ?>
                 <tr>
@@ -40,6 +50,7 @@
                     <td><?php echo e($row['nama']); ?></td>
                     <td><?php echo e($row['jenis_kelamin']); ?></td>
                     <td><?php echo e($row['tingkat_awal']); ?></td>
+                    <td><?php echo e(isset($row['tahun_pelajaran']) ? $row['tahun_pelajaran'] : ''); ?></td>
                     <td>
                         <div class="actions">
                             <a class="btn btn-sm btn-secondary" href="<?php echo e(url('/siswa/edit/' . $row['id'])); ?>">Edit</a>
@@ -59,15 +70,16 @@
 
     <?php
     $pages = max(1, (int) ceil($total / $perPage));
+    $pagerQs = 'q=' . urlencode($q) . '&tingkat=' . urlencode($tingkat) . '&tahun_pelajaran=' . urlencode($tahun_pelajaran);
     if ($pages > 1):
     ?>
         <div class="pager">
             <span>Halaman <?php echo (int) $page; ?> / <?php echo $pages; ?> (<?php echo (int) $total; ?> data)</span>
             <?php if ($page > 1): ?>
-                <a class="btn btn-sm btn-secondary" href="<?php echo e(url('/siswa?q=' . urlencode($q) . '&tingkat=' . urlencode($tingkat) . '&page=' . ($page - 1))); ?>">Sebelumnya</a>
+                <a class="btn btn-sm btn-secondary" href="<?php echo e(url('/siswa?' . $pagerQs . '&page=' . ($page - 1))); ?>">Sebelumnya</a>
             <?php endif; ?>
             <?php if ($page < $pages): ?>
-                <a class="btn btn-sm btn-secondary" href="<?php echo e(url('/siswa?q=' . urlencode($q) . '&tingkat=' . urlencode($tingkat) . '&page=' . ($page + 1))); ?>">Berikutnya</a>
+                <a class="btn btn-sm btn-secondary" href="<?php echo e(url('/siswa?' . $pagerQs . '&page=' . ($page + 1))); ?>">Berikutnya</a>
             <?php endif; ?>
         </div>
     <?php endif; ?>

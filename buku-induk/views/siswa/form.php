@@ -132,6 +132,10 @@ $val = function ($key) use ($s) {
                 <input type="text" name="tingkat_awal" value="<?php echo e($val('tingkat_awal')); ?>" placeholder="mis. X.A">
             </div>
             <div>
+                <label>Tahun pelajaran</label>
+                <input type="text" name="tahun_pelajaran" value="<?php echo e($val('tahun_pelajaran')); ?>" placeholder="mis. 2025/2026" maxlength="20">
+            </div>
+            <div>
                 <label>Tanggal diterima</label>
                 <input type="date" name="tanggal_terima" value="<?php echo e($val('tanggal_terima')); ?>">
             </div>

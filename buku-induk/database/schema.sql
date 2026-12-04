@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS siswa (
     alamat_sekolah_asal TEXT,
     tanggal_terima DATE DEFAULT NULL,
     tingkat_awal VARCHAR(40) DEFAULT NULL,
+    tahun_pelajaran VARCHAR(20) DEFAULT NULL,
     nama_ayah VARCHAR(120) DEFAULT NULL,
     nama_ibu VARCHAR(120) DEFAULT NULL,
     pekerjaan_ayah VARCHAR(120) DEFAULT NULL,
@@ -61,7 +62,8 @@ CREATE TABLE IF NOT EXISTS siswa (
     updated_at DATETIME NOT NULL,
     INDEX idx_siswa_nama (nama),
     INDEX idx_siswa_nisn (nisn),
-    INDEX idx_siswa_tingkat (tingkat_awal)
+    INDEX idx_siswa_tingkat (tingkat_awal),
+    INDEX idx_siswa_tahun_pelajaran (tahun_pelajaran)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS import_log (

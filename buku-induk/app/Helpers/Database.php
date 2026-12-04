@@ -110,6 +110,7 @@ class Database
                 alamat_sekolah_asal TEXT,
                 tanggal_terima DATE DEFAULT NULL,
                 tingkat_awal VARCHAR(40) DEFAULT NULL,
+                tahun_pelajaran VARCHAR(20) DEFAULT NULL,
                 nama_ayah VARCHAR(120) DEFAULT NULL,
                 nama_ibu VARCHAR(120) DEFAULT NULL,
                 pekerjaan_ayah VARCHAR(120) DEFAULT NULL,
@@ -181,6 +182,7 @@ class Database
                 alamat_sekolah_asal TEXT,
                 tanggal_terima TEXT,
                 tingkat_awal TEXT,
+                tahun_pelajaran TEXT,
                 nama_ayah TEXT,
                 nama_ibu TEXT,
                 pekerjaan_ayah TEXT,
@@ -219,7 +221,35 @@ class Database
             )");
         }
 
+        self::ensureSiswaColumns();
         self::seedDefaults();
+    }
+
+    /**
+     * Migrasi ringan kolom baru pada DB yang sudah ada (PHP 7.4 / SQLite & MySQL).
+     */
+    private static function ensureSiswaColumns(): void
+    {
+        $pdo = self::pdo();
+        $existing = [];
+
+        if (self::driver() === 'mysql') {
+            $stmt = $pdo->query('SHOW COLUMNS FROM siswa');
+            foreach ($stmt->fetchAll() as $row) {
+                $existing[strtolower((string) $row['Field'])] = true;
+            }
+            if (!isset($existing['tahun_pelajaran'])) {
+                $pdo->exec('ALTER TABLE siswa ADD COLUMN tahun_pelajaran VARCHAR(20) DEFAULT NULL');
+            }
+        } else {
+            $stmt = $pdo->query('PRAGMA table_info(siswa)');
+            foreach ($stmt->fetchAll() as $row) {
+                $existing[strtolower((string) $row['name'])] = true;
+            }
+            if (!isset($existing['tahun_pelajaran'])) {
+                $pdo->exec('ALTER TABLE siswa ADD COLUMN tahun_pelajaran TEXT');
+            }
+        }
     }
 
     private static function seedDefaults(): void

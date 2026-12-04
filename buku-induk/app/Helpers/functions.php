@@ -158,6 +158,31 @@ function normalize_jk(?string $value): string
     return trim((string) $value);
 }
 
+/**
+ * Normalisasi ringan tahun pelajaran (contoh: 2025/2026).
+ * Kosong diizinkan; format tidak ketat.
+ */
+function normalize_tahun_pelajaran(?string $value): ?string
+{
+    if ($value === null) {
+        return null;
+    }
+    $v = trim($value);
+    if ($v === '') {
+        return null;
+    }
+    if (preg_match('/^(\d{4})\s*[-\/]\s*(\d{4})$/', $v, $m)) {
+        return $m[1] . '/' . $m[2];
+    }
+    if (preg_match('/^\d{4}$/', $v)) {
+        return $v;
+    }
+    if (strlen($v) > 20) {
+        throw new InvalidArgumentException('Tahun pelajaran terlalu panjang. Contoh: 2025/2026');
+    }
+    return $v;
+}
+
 function require_login(): void
 {
     if (empty($_SESSION['user_id'])) {
