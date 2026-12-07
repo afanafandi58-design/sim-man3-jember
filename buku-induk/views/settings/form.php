@@ -23,6 +23,10 @@
                 <label>Tahun angkatan default</label>
                 <input type="text" name="tahun_angkatan_default" value="<?php echo e($sekolah['tahun_angkatan_default']); ?>">
             </div>
+            <div>
+                <label>Tahun pelajaran</label>
+                <input type="text" name="tahun_pelajaran_default" value="<?php echo e(isset($sekolah['tahun_pelajaran_default']) ? $sekolah['tahun_pelajaran_default'] : ''); ?>" placeholder="mis. 2025/2026" maxlength="20">
+            </div>
         </div>
         <div class="actions" style="margin-top:16px;">
             <button class="btn" type="submit">Simpan</button>

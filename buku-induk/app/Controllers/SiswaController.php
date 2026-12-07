@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\Sekolah;
 use App\Models\Siswa;
 
 class SiswaController
@@ -13,7 +14,16 @@ class SiswaController
         require_login();
         $q = isset($_GET['q']) ? trim((string) $_GET['q']) : '';
         $tingkat = isset($_GET['tingkat']) ? trim((string) $_GET['tingkat']) : '';
-        $tahunPelajaran = isset($_GET['tahun_pelajaran']) ? trim((string) $_GET['tahun_pelajaran']) : '';
+        $filterSubmitted = array_key_exists('tahun_pelajaran', $_GET);
+        $tahunPelajaran = $filterSubmitted ? trim((string) $_GET['tahun_pelajaran']) : '';
+        $sekolah = Sekolah::get();
+        $tahunPelajaranDefault = isset($sekolah['tahun_pelajaran_default'])
+            ? trim((string) $sekolah['tahun_pelajaran_default'])
+            : '';
+        // Default filter hanya jika user belum memilih (GET belum ada); "Semua" tetap bisa dipilih eksplisit.
+        if (!$filterSubmitted && $tahunPelajaranDefault !== '') {
+            $tahunPelajaran = $tahunPelajaranDefault;
+        }
         $page = max(1, (int) (isset($_GET['page']) ? $_GET['page'] : 1));
         $perPage = 30;
         $total = Siswa::count(
@@ -29,6 +39,11 @@ class SiswaController
             ($page - 1) * $perPage
         );
 
+        $tahunPelajaranList = Siswa::tahunPelajaranList();
+        if ($tahunPelajaranDefault !== '' && !in_array($tahunPelajaranDefault, $tahunPelajaranList, true)) {
+            array_unshift($tahunPelajaranList, $tahunPelajaranDefault);
+        }
+
         view('layout/main', [
             'title' => 'Data Siswa',
             'content' => 'siswa/index',
@@ -37,7 +52,7 @@ class SiswaController
             'tingkat' => $tingkat,
             'tahun_pelajaran' => $tahunPelajaran,
             'tingkatList' => Siswa::tingkatList(),
-            'tahunPelajaranList' => Siswa::tahunPelajaranList(),
+            'tahunPelajaranList' => $tahunPelajaranList,
             'page' => $page,
             'perPage' => $perPage,
             'total' => $total,
@@ -49,10 +64,15 @@ class SiswaController
     public function createForm(): void
     {
         require_login();
+        $sekolah = Sekolah::get();
+        $tahunPelajaranDefault = isset($sekolah['tahun_pelajaran_default'])
+            ? trim((string) $sekolah['tahun_pelajaran_default'])
+            : '';
         view('layout/main', [
             'title' => 'Tambah Siswa',
             'content' => 'siswa/form',
             'siswa' => null,
+            'tahun_pelajaran_default' => $tahunPelajaranDefault,
             'action' => url('/siswa/store'),
             'error' => flash('error'),
         ]);
