@@ -1,5 +1,10 @@
+<div class="page-hero" style="margin-bottom:18px;">
+    <span class="eyebrow">Rekapitulasi</span>
+    <h1 style="font-size:clamp(1.7rem,3vw,2.2rem);">Data Siswa</h1>
+    <p>Cari, filter, edit, dan cetak lembar Buku Induk per siswa.</p>
+</div>
+
 <div class="panel">
-    <h2>Data Siswa</h2>
     <form class="toolbar" method="get" action="<?php echo e(url('/siswa')); ?>">
         <div class="grow">
             <label for="q">Cari nama / NIS / NISN</label>
@@ -27,6 +32,7 @@
         <a class="btn btn-secondary" href="<?php echo e(url('/siswa/create')); ?>">Tambah</a>
     </form>
 
+    <div class="table-scroll">
     <table class="data">
         <thead>
         <tr>
@@ -67,6 +73,7 @@
         <?php endif; ?>
         </tbody>
     </table>
+    </div>
 
     <?php
     $pages = max(1, (int) ceil($total / $perPage));

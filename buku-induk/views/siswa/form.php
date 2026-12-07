@@ -4,8 +4,13 @@ $val = function ($key) use ($s) {
     return isset($s[$key]) ? $s[$key] : '';
 };
 ?>
+<div class="page-hero" style="margin-bottom:18px;">
+    <span class="eyebrow">Input manual</span>
+    <h1 style="font-size:clamp(1.7rem,3vw,2.2rem);"><?php echo $siswa ? 'Edit Siswa' : 'Tambah Siswa'; ?></h1>
+    <p>Lengkapi identitas, orang tua, dan riwayat masuk sesuai format Buku Induk.</p>
+</div>
+
 <div class="panel">
-    <h2><?php echo $siswa ? 'Edit Siswa' : 'Tambah Siswa'; ?></h2>
     <?php if (!empty($error)): ?>
         <div class="alert alert-error"><?php echo e($error); ?></div>
     <?php endif; ?>
