@@ -15,7 +15,8 @@ CREATE TABLE IF NOT EXISTS sekolah (
     nsm VARCHAR(32) NOT NULL DEFAULT '',
     npsn VARCHAR(32) NOT NULL DEFAULT '',
     alamat TEXT,
-    tahun_angkatan_default VARCHAR(16) NOT NULL DEFAULT ''
+    tahun_angkatan_default VARCHAR(16) NOT NULL DEFAULT '',
+    tahun_pelajaran_default VARCHAR(20) NOT NULL DEFAULT ''
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS siswa (

@@ -1,5 +1,9 @@
 <?php
 $s = $siswa ? $siswa : [];
+// Prefill hanya untuk form tambah; edit/siswa lama tidak di-overwrite.
+if (!$siswa && !empty($tahun_pelajaran_default) && (!isset($s['tahun_pelajaran']) || $s['tahun_pelajaran'] === '' || $s['tahun_pelajaran'] === null)) {
+    $s['tahun_pelajaran'] = $tahun_pelajaran_default;
+}
 $val = function ($key) use ($s) {
     return isset($s[$key]) ? $s[$key] : '';
 };

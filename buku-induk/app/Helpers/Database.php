@@ -90,7 +90,8 @@ class Database
                 nsm VARCHAR(32) NOT NULL DEFAULT '',
                 npsn VARCHAR(32) NOT NULL DEFAULT '',
                 alamat TEXT,
-                tahun_angkatan_default VARCHAR(16) NOT NULL DEFAULT ''
+                tahun_angkatan_default VARCHAR(16) NOT NULL DEFAULT '',
+                tahun_pelajaran_default VARCHAR(20) NOT NULL DEFAULT ''
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
             $pdo->exec("CREATE TABLE IF NOT EXISTS siswa (
@@ -162,7 +163,8 @@ class Database
                 nsm TEXT NOT NULL DEFAULT '',
                 npsn TEXT NOT NULL DEFAULT '',
                 alamat TEXT,
-                tahun_angkatan_default TEXT NOT NULL DEFAULT ''
+                tahun_angkatan_default TEXT NOT NULL DEFAULT '',
+                tahun_pelajaran_default TEXT NOT NULL DEFAULT ''
             )");
 
             $pdo->exec("CREATE TABLE IF NOT EXISTS siswa (
@@ -222,6 +224,7 @@ class Database
         }
 
         self::ensureSiswaColumns();
+        self::ensureSekolahColumns();
         self::seedDefaults();
     }
 
@@ -252,6 +255,33 @@ class Database
         }
     }
 
+    /**
+     * Migrasi ringan kolom pengaturan sekolah (tanpa menyentuh data siswa).
+     */
+    private static function ensureSekolahColumns(): void
+    {
+        $pdo = self::pdo();
+        $existing = [];
+
+        if (self::driver() === 'mysql') {
+            $stmt = $pdo->query('SHOW COLUMNS FROM sekolah');
+            foreach ($stmt->fetchAll() as $row) {
+                $existing[strtolower((string) $row['Field'])] = true;
+            }
+            if (!isset($existing['tahun_pelajaran_default'])) {
+                $pdo->exec("ALTER TABLE sekolah ADD COLUMN tahun_pelajaran_default VARCHAR(20) NOT NULL DEFAULT ''");
+            }
+        } else {
+            $stmt = $pdo->query('PRAGMA table_info(sekolah)');
+            foreach ($stmt->fetchAll() as $row) {
+                $existing[strtolower((string) $row['name'])] = true;
+            }
+            if (!isset($existing['tahun_pelajaran_default'])) {
+                $pdo->exec("ALTER TABLE sekolah ADD COLUMN tahun_pelajaran_default TEXT NOT NULL DEFAULT ''");
+            }
+        }
+    }
+
     private static function seedDefaults(): void
     {
         $pdo = self::pdo();
@@ -272,13 +302,16 @@ class Database
 
         $countSekolah = (int) $pdo->query('SELECT COUNT(*) FROM sekolah')->fetchColumn();
         if ($countSekolah === 0) {
-            $stmt = $pdo->prepare('INSERT INTO sekolah (nama, nsm, npsn, alamat, tahun_angkatan_default) VALUES (?, ?, ?, ?, ?)');
+            $stmt = $pdo->prepare(
+                'INSERT INTO sekolah (nama, nsm, npsn, alamat, tahun_angkatan_default, tahun_pelajaran_default) VALUES (?, ?, ?, ?, ?, ?)'
+            );
             $stmt->execute([
                 'MAN 3 JEMBER',
                 '131135090003',
                 '20580293',
                 'Jl. Jendral A. Yani no.76 Kec. Jombang Kab. Jember',
                 '2025',
+                '2025/2026',
             ]);
         }
     }
