@@ -105,6 +105,9 @@ export async function setStatus(
 ): Promise<Siswa | null> {
   const current = await getSiswa(id);
   if (!current) return null;
+  if (current.status === status && (current.catatan ?? "") === catatan) {
+    return current;
+  }
   await sql(
     `insert into validasi_audit (siswa_id, status_lama, status_baru, catatan, pemeriksa_sub, pemeriksa_nama)
      values ($1, $2, $3, $4, $5, $6)`,

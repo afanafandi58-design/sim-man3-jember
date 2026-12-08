@@ -28,4 +28,11 @@ async function seedOnce(): Promise<void> {
       [item.nisn, item.nama, item.kelas, item.status],
     );
   }
+  await sql(
+    `insert into validasi_audit (siswa_id, status_lama, status_baru, catatan, pemeriksa_sub, pemeriksa_nama)
+     select id, 'belum', status, 'Status awal data contoh', 'seed', 'Data contoh'
+     from siswa
+     where status <> 'belum'
+       and not exists (select 1 from validasi_audit a where a.siswa_id = siswa.id)`,
+  );
 }
