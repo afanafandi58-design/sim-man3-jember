@@ -1,46 +1,49 @@
 import type { Metadata } from "next";
-import { Public_Sans } from "next/font/google";
+import { Cormorant_Garamond, Public_Sans } from "next/font/google";
 import { headers } from "next/headers";
-import { getIdentity } from "../lib/identity";
+import { Nav } from "../components/nav";
+import { viewerFromHeaders } from "../lib/auth";
 import "./globals.css";
 
 const publicSans = Public_Sans({ subsets: ["latin"], weight: ["400", "600", "700"] });
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--display-font",
+});
 
 export const metadata: Metadata = {
-  title: "Validasi Siswa — MAN 3 Jember",
-  description: "Draf aplikasi validasi siswa MAN 3 Jember",
+  title: "Padan Siswa — MAN 3 Jember",
+  description: "Padankan data siswa dengan daftar resmi MAN 3 Jember.",
 };
 
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const identity = await getIdentity(await headers());
-  const nama = identity.verified
-    ? identity.name.trim() || identity.email.trim() || "Pemeriksa"
-    : null;
+  const viewer = await viewerFromHeaders(await headers());
 
   return (
     <html lang="id">
-      <body className={publicSans.className}>
+      <body className={`${publicSans.className} ${display.variable}`}>
         <div className="shell">
           <header className="topbar">
             <div className="brand">
-              Validasi Siswa
-              <small>MAN 3 Jember</small>
+              Padan Siswa
+              <small>MAN 3 Jember · Daftar Siswa 2026/2027 Ganjil</small>
             </div>
             <div className="viewer">
-              {nama ? (
+              {viewer ? (
                 <>
-                  {nama}
-                  {identity.verified && identity.simulated ? (
-                    <div className="muted">Penampil disimulasikan (lokal)</div>
-                  ) : null}
+                  {viewer.name}
+                  <div className="muted">{viewer.admin ? "Admin" : "Pengguna"}</div>
+                  {viewer.simulated ? <div className="muted">Penampil disimulasikan (lokal)</div> : null}
                 </>
               ) : (
                 <span className="muted">Belum masuk</span>
               )}
             </div>
           </header>
+          {viewer ? <Nav admin={viewer.admin} /> : null}
           {children}
         </div>
       </body>

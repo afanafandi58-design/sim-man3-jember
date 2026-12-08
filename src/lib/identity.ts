@@ -1,1 +1,1 @@
-export { getIdentity, requireIdentity } from "../../cursor/identity";
+export { getIdentity, requireIdentity, requireTeamRole } from "../../cursor/identity";
