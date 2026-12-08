@@ -31,6 +31,7 @@ export default async function DaftarPage() {
         </div>
       </div>
       <div className="panel">
+        <div className="table-wrap">
         <table>
           <thead>
             <tr>
@@ -71,6 +72,7 @@ export default async function DaftarPage() {
             ) : null}
           </tbody>
         </table>
+        </div>
       </div>
     </>
   );

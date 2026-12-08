@@ -12,6 +12,7 @@ export default async function UnggahanPage() {
       <h1>Siapa yang mengunggah</h1>
       <p className="lede">Setiap unggahan massal tercatat: berkas, jumlah baris, dan petugas.</p>
       <div className="panel">
+        <div className="table-wrap">
         <table>
           <thead>
             <tr>
@@ -43,6 +44,7 @@ export default async function UnggahanPage() {
             ) : null}
           </tbody>
         </table>
+        </div>
       </div>
     </>
   );

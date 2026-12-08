@@ -165,6 +165,7 @@ input:focus, select:focus, textarea:focus {
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
+  white-space: nowrap;
 }
 .btn:hover { background: var(--brand-dark); color: #fff; text-decoration: none; }
 .btn-secondary { background: #f3f8f4; color: var(--ink); border-color: var(--line); }
@@ -179,8 +180,9 @@ input:focus, select:focus, textarea:focus {
 }
 .grid .full { grid-column: 1 / -1; }
 
-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; min-width: 640px; }
+th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; word-break: break-word; }
 th { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
 tbody tr:hover td { background: #f3f8f4; }
 

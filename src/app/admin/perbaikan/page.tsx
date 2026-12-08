@@ -18,6 +18,7 @@ export default async function PerbaikanPage() {
         {daftar.length === 0 ? (
           <p className="muted">Belum ada perbaikan.</p>
         ) : (
+          <div className="table-wrap">
           <table>
             <thead>
               <tr>
@@ -51,6 +52,7 @@ export default async function PerbaikanPage() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
     </>
