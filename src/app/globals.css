@@ -87,7 +87,7 @@ a { color: var(--brand-dark); }
   margin-bottom: 16px;
 }
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-bottom: 14px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-bottom: 14px; }
 .toolbar .grow { flex: 1; min-width: 180px; }
 label { display: block; font-size: 0.82rem; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
 input, select, textarea {

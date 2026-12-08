@@ -9,12 +9,22 @@ const FIXTURES = [
   { nisn: "0010000006", nama: "Fatimah Zahra Contoh", kelas: "XII.B", status: "belum" },
 ] as const;
 
+const cache = globalThis as unknown as { seedPromise?: Promise<void> };
+
 export async function ensureSeed(): Promise<void> {
+  cache.seedPromise ??= seedOnce().catch((error: unknown) => {
+    cache.seedPromise = undefined;
+    throw error;
+  });
+  await cache.seedPromise;
+}
+
+async function seedOnce(): Promise<void> {
   const rows = await sql<{ n: string }>("select count(*)::text as n from siswa");
   if (Number(rows[0]?.n ?? "0") > 0) return;
   for (const item of FIXTURES) {
     await sql(
-      "insert into siswa (nisn, nama, kelas, status, is_contoh) values ($1, $2, $3, $4, true)",
+      "insert into siswa (nisn, nama, kelas, status, is_contoh) values ($1, $2, $3, $4, true) on conflict (nisn) do nothing",
       [item.nisn, item.nama, item.kelas, item.status],
     );
   }
